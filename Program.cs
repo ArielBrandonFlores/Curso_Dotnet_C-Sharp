@@ -1,52 +1,25 @@
 ﻿using ExemploExplorando.models;
-using ExemploExplorando.Models;
+using ExemploExplorando.Interfaces;
 
-Console.WriteLine("Exemplo de Tuplas");
-(int Id, string Nome, string Sobrenome, decimal Altura) tuopla = (1, "Ariel", "Brandon", 1.64m);
+Console.WriteLine("Hello, World!");
+Aluno aluno = new Aluno("Ariel");
+aluno.Idade = 20;
+aluno.nota = 10;
+aluno.Apresentar();
+Professor professor = new Professor("Brandon");
+professor.Idade = 40;
+professor.Salario = 400000;
+professor.Apresentar();
 
-// ValueTuple<int, string, string, decimal> segundaTupla = (1, "Ariel", "Brandon", 1.64m);
-// var terceiraTupla = Tuple.Create(1, "Ariel", "Brandon", 1.64m);
+ContaCorrente conta = new ContaCorrente();
+conta.Creditar(100);
+conta.ExibirSaldo();
 
-Console.WriteLine($"Id : {tuopla.Id}");
-Console.WriteLine($"Nome : {tuopla.Nome}");
-Console.WriteLine($"Sobrenome : {tuopla.Sobrenome}");
-Console.WriteLine($"Altura : {tuopla.Altura}");
-Console.WriteLine("------------------------------------------------------------------");
+Computador computador = new Computador();
+computador.ToString();
 
-Console.WriteLine("Exemplo de um método que retorna uma Tupla");
-LeituraArquivo arquivo = new LeituraArquivo();
-var (sucesso, linhas, _) = arquivo.LerArquivo("Arquivo/arquivoLeitura.txt");
-if (sucesso)
-{
-    // Console.WriteLine($"Quantidade de linhas do arquivo: {quantidade}");
-    foreach (var linha in linhas)
-    {
-        Console.WriteLine(linha);
-    }
-}
-else
-{
-    Console.WriteLine("Não foi possível ler o arquivo");
-}
-Console.WriteLine("------------------------------------------------------------------");
-Console.WriteLine("Exemplo de Deconstruct com tuplas");
+Calculadora calc = new Calculadora();
+Console.WriteLine($"Soma: {calc.somar(10, 20)}");
+calc.subtrair(20, 10);
+calc.multiplicar(10, 20);
 
-Pessoa pessoa = new Pessoa("Ariel", "Brandon");
-(string nome, string sobrenome) = pessoa;
-
-Console.WriteLine($"Nome: {nome} Sobrenome: {sobrenome}");
-Console.WriteLine("------------------------------------------------------------------");
-Console.WriteLine("Exemplo de if simplificado com operador ternário");
-int numero = 10;
-bool par = numero % 2 == 0;
-
-Console.WriteLine($"O numero {numero} é" + (par ? "Par" : "Impar"));
-
-if (numero % 2 == 0)
-{
-    Console.WriteLine($"Número par: {numero}");
-}
-else
-{
-    Console.WriteLine($"Número ímpar: {numero}");
-}

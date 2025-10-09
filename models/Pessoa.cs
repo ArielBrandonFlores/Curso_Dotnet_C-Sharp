@@ -8,6 +8,10 @@ namespace ExemploExplorando.models
     // Definindo a classe Pessoa, que representa uma pessoa com nome, sobrenome e idade
     public class Pessoa
     {
+        public Pessoa(string nome)
+        {
+            Nome = nome;
+        }
         // Construtor padrão, que pode ser utilizado para criar um objeto Pessoa sem inicializar propriedades
         public Pessoa()
         {
@@ -64,7 +68,7 @@ namespace ExemploExplorando.models
             }
         }
         // Método para apresentar as informações da pessoa
-        public void Apresentar()
+        public virtual void Apresentar()
         {
             // Exibe uma mensagem no console com o nome completo e a idade da pessoa
             Console.WriteLine($"Olá, meu nome é {NomeCompleto} e tenho {Idade} anos.");
